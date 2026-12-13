@@ -6,12 +6,6 @@
   try {
     document.documentElement.classList.add('js');
 
-    for (const elemento of elementos) {
-      if (elemento.getBoundingClientRect().top < window.innerHeight * 0.92) {
-        elemento.classList.add('visible');
-      }
-    }
-
     const observador = new IntersectionObserver((entradas) => {
       for (const entrada of entradas) {
         if (!entrada.isIntersecting) continue;
@@ -21,7 +15,11 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 
     for (const elemento of elementos) {
-      if (!elemento.classList.contains('visible')) observador.observe(elemento);
+      if (elemento.getBoundingClientRect().top < window.innerHeight * 0.92) {
+        elemento.classList.add('visible');
+      } else {
+        observador.observe(elemento);
+      }
     }
   } catch {
     document.documentElement.classList.remove('js');
